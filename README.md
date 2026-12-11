@@ -2,7 +2,7 @@
 
 ![파이프라인 전체 그림](pipeline.png)
 
-&nbsp;한반도 일대 일사량을 디퓨전으로 예측하는 파이프라인의 보정 프로세스입니다. 베이스 모델 예측의 잔차를 생성하여 결과를 보정합니다. 문서 설명의 일부는 Claude Code에 의해 작성되었습니다.
+&nbsp;한반도 일대 일사량을 디퓨전으로 예측하는 파이프라인의 보정 프로세스입니다. 베이스 모델 예측의 잔차를 생성하여 결과를 보정합니다. 대부분의 코드 베이스는 Base 모델 구현을 참고하여 Claude Code CLI에 의해 제작되었습니다. 문서 설명의 일부 또한 Claude Code에 의해 작성되었음을 알립니다.
 
 - 의존성: `torch`, `numpy`
 - 핵심 원리: 잔차 `residual = GT − y_base`를 생성하는 x0-prediction diffusion 학습. 추론 시 DDIM으로 residual을 샘플링한 후, 합하여 보정 `y_refined = y_base + residual`
